@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Smart Traffic Navigation System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-glow"></div>
+    <h1>🚦 AI-Based Smart Traffic Navigation System</h1>
+    <p class="subtitle">BFS · DFS · Best-First · A* · Hill Climbing · Minimax α-β</p>
+    <p class="badge">MCA AI Project — Intelligent Systems Lab</p>
+  </header>
+
+  <!-- Main Layout -->
+  <main>
+
+    <!-- Control Panel -->
+    <section class="panel control-panel">
+      <h2>⚙️ Control Panel</h2>
+
+      <div class="control-group">
+        <label>Grid Size</label>
+        <input type="range" id="gridSize" min="6" max="15" value="10" />
+        <span id="gridSizeVal">10×10</span>
+      </div>
+
+      <div class="control-group">
+        <label>Algorithm</label>
+        <select id="algoSelect">
+          <option value="bfs">🔵 BFS — Breadth-First Search</option>
+          <option value="dfs">🟣 DFS — Depth-First Search</option>
+          <option value="bestfirst">🟡 Best-First (Greedy)</option>
+          <option value="astar" selected>🟢 A* — Optimal Pathfinding</option>
+          <option value="hillclimb">🟠 Hill Climbing</option>
+          <option value="minimax">🔴 Minimax + Alpha-Beta Pruning</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label>Animation Speed</label>
+        <input type="range" id="speedSlider" min="10" max="300" value="80" />
+        <span id="speedVal">Fast</span>
+      </div>
+
+      <div class="control-group">
+        <label>Traffic Density</label>
+        <input type="range" id="trafficDensity" min="0" max="60" value="25" />
+        <span id="densityVal">25%</span>
+      </div>
+
+      <div class="btn-row">
+        <button id="btnGenerate" class="btn btn-primary">🗺️ Generate Map</button>
+        <button id="btnRun" class="btn btn-success" disabled>▶ Run Algorithm</button>
+        <button id="btnClear" class="btn btn-warn">🔄 Clear Path</button>
+        <button id="btnRandom" class="btn btn-info">🎲 Random Points</button>
+      </div>
+
+      <div class="legend">
+        <h3>Legend</h3>
+        <div class="legend-grid">
+          <span class="cell-demo start"></span><span>Start</span>
+          <span class="cell-demo end"></span><span>End</span>
+          <span class="cell-demo wall"></span><span>Wall / Block</span>
+          <span class="cell-demo visited"></span><span>Visited</span>
+          <span class="cell-demo path"></span><span>Optimal Path</span>
+          <span class="cell-demo traffic"></span><span>Heavy Traffic</span>
+        </div>
+      </div>
+
+      <div class="algo-info" id="algoInfo">
+        <h3>About A*</h3>
+        <p>Uses f(n) = g(n) + h(n) where g is cost from start and h is heuristic (Manhattan distance). Guarantees shortest path.</p>
+        <div class="complexity">
+          <span>Time: O(E log V)</span>
+          <span>Space: O(V)</span>
+          <span>Optimal: ✅ Yes</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grid + Stats -->
+    <section class="grid-section">
+      <div class="grid-header">
+        <div class="mode-hint" id="modeHint">Click cells to place <strong>Start</strong> → <strong>End</strong> → <strong>Walls</strong></div>
+        <div class="stats-bar">
+          <div class="stat"><span class="stat-label">Nodes Visited</span><span class="stat-val" id="statVisited">—</span></div>
+          <div class="stat"><span class="stat-label">Path Length</span><span class="stat-val" id="statPath">—</span></div>
+          <div class="stat"><span class="stat-label">Time (ms)</span><span class="stat-val" id="statTime">—</span></div>
+          <div class="stat"><span class="stat-label">Cost</span><span class="stat-val" id="statCost">—</span></div>
+        </div>
+      </div>
+
+      <div id="gridContainer"></div>
+
+      <!-- Algorithm Comparison Table -->
+      <div class="comparison-table" id="comparisonTable" style="display:none">
+        <h3>📊 Algorithm Comparison</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Algorithm</th><th>Visited</th><th>Path Len</th><th>Cost</th><th>Time (ms)</th><th>Optimal</th>
+            </tr>
+          </thead>
+          <tbody id="compTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Right Panel: Algo Cards -->
+    <section class="panel algo-cards-panel">
+      <h2>🧠 Algorithm Cards</h2>
+      <div class="algo-cards">
+
+        <div class="algo-card bfs-card" onclick="selectAlgo('bfs')">
+          <div class="card-icon">🔵</div>
+          <h4>BFS</h4>
+          <p>Explores level by level. Guarantees shortest path in unweighted graphs.</p>
+          <div class="tag">Baseline</div>
+        </div>
+
+        <div class="algo-card dfs-card" onclick="selectAlgo('dfs')">
+          <div class="card-icon">🟣</div>
+          <h4>DFS</h4>
+          <p>Explores deep paths first. Fast but not optimal. Good for maze solving.</p>
+          <div class="tag">Baseline</div>
+        </div>
+
+        <div class="algo-card bestfirst-card" onclick="selectAlgo('bestfirst')">
+          <div class="card-icon">🟡</div>
+          <h4>Best-First</h4>
+          <p>Greedy heuristic-driven. Fast but may miss optimal path.</p>
+          <div class="tag">Greedy</div>
+        </div>
+
+        <div class="algo-card astar-card active-card" onclick="selectAlgo('astar')">
+          <div class="card-icon">🟢</div>
+          <h4>A* Search</h4>
+          <p>Combines cost + heuristic. The gold standard for pathfinding.</p>
+          <div class="tag highlight-tag">⭐ Main</div>
+        </div>
+
+        <div class="algo-card hillclimb-card" onclick="selectAlgo('hillclimb')">
+          <div class="card-icon">🟠</div>
+          <h4>Hill Climbing</h4>
+          <p>Local optimization. Moves toward best neighbor. Can get stuck in local optima.</p>
+          <div class="tag">Local Opt</div>
+        </div>
+
+        <div class="algo-card minimax-card" onclick="selectAlgo('minimax')">
+          <div class="card-icon">🔴</div>
+          <h4>Minimax α-β</h4>
+          <p>Adversarial simulation. Traffic as opponent. Alpha-Beta prunes search tree.</p>
+          <div class="tag">Adversarial</div>
+        </div>
+
+      </div>
+
+      <!-- Run All Button -->
+      <button class="btn btn-compare" id="btnCompare" disabled>⚡ Compare All Algorithms</button>
+
+      <!-- Live Log -->
+      <div class="log-box">
+        <h3>📋 Execution Log</h3>
+        <div id="logOutput"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>AI-Based Smart Traffic Navigation System &nbsp;|&nbsp; MCA Intelligent Systems &nbsp;|&nbsp; Algorithms: BFS · DFS · Best-First · A* · Hill Climbing · Minimax α-β</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
