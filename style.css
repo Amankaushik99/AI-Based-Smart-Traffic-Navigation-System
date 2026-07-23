@@ -2,18 +2,18 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --bg: #0a0e1a;
+  --bg: #486cd9;
   --bg2: #0f1628;
   --bg3: #141d35;
-  --panel: #111827;
+  --panel: #515c74;
   --border: #1e2d4a;
   --accent: #00d4ff;
-  --accent2: #7c3aed;
+  --accent2: #322844;
   --green: #10b981;
-  --yellow: #f59e0b;
-  --red: #ef4444;
+  --yellow: #c49a51;
+  --red: #d38484;
   --orange: #f97316;
-  --pink: #ec4899;
+  --pink: #d785ae;
   --text: #e2e8f0;
   --text2: #94a3b8;
   --glow: 0 0 20px rgba(0,212,255,0.3);
