@@ -3,6 +3,7 @@ import tkinter as tk
 from tkinter import ttk
 import heapq, random, time
 from collections import deque
+# this is a traffic navigation system that uses various pathfinding algorithms to find the optimal path from a start point to an end point on a grid, considering walls and traffic density. The GUI allows users to set the grid size, choose an algorithm, adjust animation speed, and generate random maps with different traffic densities. The system supports BFS, DFS, Best-First Search, A*, Hill Climbing, and Minimax algorithms with alpha-beta pruning. It provides visual feedback on the search process and displays statistics such as nodes visited, path length, total cost, and execution time.
 
 # ── PALETTE ──────────────────────────────────────────────────────────────────
 BG      = "#0a0e1a"
@@ -29,6 +30,7 @@ T_DIM   = "#64748b"
 
 EMPTY=0; WALL=1; START=2; END=3; TL=4; TH=5
 COST={EMPTY:1, START:1, END:1, TL:3, TH:6}
+# this is the heuristic function used in the A* and Best-First Search algorithms. It calculates the Manhattan distance between two points a and b, which is the sum of the absolute differences of their x and y coordinates. This heuristic is admissible and consistent for grid-based pathfinding, making it suitable for these algorithms.
 
 def heur(a, b):
     return abs(a[0]-b[0]) + abs(a[1]-b[1])
