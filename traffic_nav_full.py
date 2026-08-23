@@ -4,7 +4,7 @@ from tkinter import ttk
 import heapq, random, time
 from collections import deque
 # this is a traffic navigation system that uses various pathfinding algorithms to find the optimal path from a start point to an end point on a grid, considering walls and traffic density. The GUI allows users to set the grid size, choose an algorithm, adjust animation speed, and generate random maps with different traffic densities. The system supports BFS, DFS, Best-First Search, A*, Hill Climbing, and Minimax algorithms with alpha-beta pruning. It provides visual feedback on the search process and displays statistics such as nodes visited, path length, total cost, and execution time.
-
+# this code is designed to be run in a Python environment with Tkinter installed. It creates a graphical interface where users can interactively set up a grid, place start and end points, draw walls, and visualize the execution of different pathfinding algorithms. The system also logs the execution details and provides a comparison of the algorithms based on their performance metrics.
 # ── PALETTE ──────────────────────────────────────────────────────────────────
 BG      = "#0a0e1a"
 PANEL   = "#111827"
